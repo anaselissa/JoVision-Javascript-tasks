@@ -1,3 +1,4 @@
+
 function createUser(name, age) {
     return {
         name: name,
@@ -33,7 +34,14 @@ function handleSubmit() {
         return;
     }
 
-    const user = createUser(name, age);
+    const ageNumber = Number(age);
+
+    if (!Number.isFinite(ageNumber) || ageNumber <= 0) {
+        alert("Please enter a valid positive age.");
+        return;
+    }
+
+    const user = createUser(name, ageNumber);
 
     showUser(user);
 }
